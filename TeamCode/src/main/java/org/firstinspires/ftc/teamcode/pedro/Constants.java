@@ -1,10 +1,17 @@
 package org.firstinspires.ftc.teamcode.pedro;
 
+import com.pedropathing.algorithm.Foresight;
+import com.pedropathing.algorithm.ForesightConfig;
+import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Matrix;
+import com.pedropathing.math.Vector2D;
+import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.Encoder;
 import com.pedropathing.revhub.localizers.RevHubIMU;
 import com.pedropathing.revhub.localizers.ThreeWheelIMUConfig;
+import com.pedropathing.revhub.localizers.ThreeWheelIMULocalizer;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.LogoFacingDirection;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.UsbFacingDirection;
@@ -12,9 +19,12 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Constants {
-    public static Follower create(HardwareMap h) {
-        // return new Follower(Drivetrain, Localizer, Foresight);
-        return null;
+    public static Follower create(HardwareMap hardwareMap) {
+        return new Follower(
+                new ThreeWheelIMULocalizer(hardwareMap, localizerConfig),
+                new Mecanum(hardwareMap, driveConfig),
+                new Foresight(foresightConfig)
+        );
     }
 
     public static MecanumConfig driveConfig = new MecanumConfig(
@@ -49,6 +59,32 @@ public class Constants {
                 c.leftEncoderDirection.set(Encoder.FORWARD);
                 c.rightEncoderDirection.set(Encoder.FORWARD);
                 c.strafeEncoderDirection.set(Encoder.REVERSE);
+            }
+    );
+
+    public static ForesightConfig foresightConfig = new ForesightConfig(
+            c -> {
+                Controller primaryTranslationalForward = Controller.proportional(0.267613379370053);
+                Controller secondaryTranslationalForward = Controller.proportional(0.09887599291604034);
+                Controller primaryTranslationalLateral = Controller.proportional(1.7607494745237633);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.6505498827440741);
+
+                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+
+                c.coast.set(Controller.proportionalFeedforward(0.017112075759908908));
+                c.brake.set(Controller.proportionalFeedforward(0.014545264395922571));
+
+                c.headingFeedback.set(Controller.proportional(37.66592536299765));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.044126963097942014, 0.004642292765300954));
+
+                c.linearBrakeCoefficients.set(Matrix.diag(0.05751369774672129, 0.055864931790384986));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.001267098010146178, 0.0013569125662637016));
+
+                c.maxAchievableForwardVelocity.set(60.912011679460306);
+                c.maxAchievableStrafeVelocity.set(46.41179987887362);
+                c.naturalForwardDeceleration.set(36.31265498573714);
+                c.naturalStrafeDeceleration.set(83.83433271749112);
             }
     );
 }
