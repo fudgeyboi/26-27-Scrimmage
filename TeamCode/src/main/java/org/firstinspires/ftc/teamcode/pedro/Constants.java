@@ -52,8 +52,8 @@ public class Constants {
                 )));
                 c.leftPodY.set(7.4);
                 c.rightPodY.set(-8.00);
-                c.strafePodX.set(-7.20);
-                c.forwardTicksToInches.set(0.00201);
+                c.strafePodX.set(-7.10);
+                c.forwardTicksToInches.set(0.00213);
                 c.strafeTicksToInches.set(0.00186);
                 c.turnTicksToRadians.set(0.00209);
                 c.leftEncoderDirection.set(Encoder.FORWARD);
@@ -64,27 +64,30 @@ public class Constants {
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                Controller primaryTranslationalForward = Controller.proportional(0.267613379370053);
-                Controller secondaryTranslationalForward = Controller.proportional(0.09887599291604034);
-                Controller primaryTranslationalLateral = Controller.proportional(1.7607494745237633);
-                Controller secondaryTranslationalLateral = Controller.proportional(0.6505498827440741);
+                Controller primaryTranslationalForward = Controller.proportional(0.107613379370053);
+                Controller secondaryTranslationalForward = Controller.proportional(0.10887599291604034);
+                Controller primaryTranslationalLateral = Controller.proportional(1.007494745237633);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.5005498827440741);
 
-                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
-                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+                //c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
+                //c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+
+                c.strafeTranslational.set(primaryTranslationalLateral);
+                c.forwardTranslational.set(primaryTranslationalForward);
 
                 c.coast.set(Controller.proportionalFeedforward(0.017112075759908908));
                 c.brake.set(Controller.proportionalFeedforward(0.014545264395922571));
 
-                c.headingFeedback.set(Controller.proportional(37.66592536299765));
+                c.headingFeedback.set(Controller.piecewise(Controller.proportional(6)).put(0.18, Controller.proportional(10)));
                 c.headingBrakeCoefficients.set(Vector2D.cartesian(0.044126963097942014, 0.004642292765300954));
 
                 c.linearBrakeCoefficients.set(Matrix.diag(0.05751369774672129, 0.055864931790384986));
                 c.quadraticBrakeCoefficients.set(Matrix.diag(0.001267098010146178, 0.0013569125662637016));
 
-                c.maxAchievableForwardVelocity.set(60.912011679460306);
-                c.maxAchievableStrafeVelocity.set(46.41179987887362);
+                c.maxAchievableForwardVelocity.set(40.0);
+                c.maxAchievableStrafeVelocity.set(25.0);
                 c.naturalForwardDeceleration.set(36.31265498573714);
-                c.naturalStrafeDeceleration.set(83.83433271749112);
+                c.naturalStrafeDeceleration.set(80.83433271749112);
             }
     );
 }
