@@ -10,8 +10,10 @@ import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.Encoder;
 import com.pedropathing.revhub.localizers.RevHubIMU;
+import com.pedropathing.revhub.localizers.ThreeWheelConfig;
 import com.pedropathing.revhub.localizers.ThreeWheelIMUConfig;
 import com.pedropathing.revhub.localizers.ThreeWheelIMULocalizer;
+import com.pedropathing.revhub.localizers.ThreeWheelLocalizer;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.LogoFacingDirection;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot.UsbFacingDirection;
@@ -21,7 +23,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Constants {
     public static Follower create(HardwareMap hardwareMap) {
         return new Follower(
-                new ThreeWheelIMULocalizer(hardwareMap, localizerConfig),
+                new ThreeWheelLocalizer(hardwareMap, localizerConfig),
                 new Mecanum(hardwareMap, driveConfig),
                 new Foresight(foresightConfig)
         );
@@ -40,22 +42,17 @@ public class Constants {
                 c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
             });
 
-    public static ThreeWheelIMUConfig localizerConfig = new ThreeWheelIMUConfig(
+    public static ThreeWheelConfig localizerConfig = new ThreeWheelConfig(
             c -> {
                 c.leftEncoderName.set("FL");
                 c.rightEncoderName.set("RR");
                 c.strafeEncoderName.set("RL");
-                c.imuName.set("imu");
-                c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
-                        LogoFacingDirection.BACKWARD,
-                        UsbFacingDirection.UP
-                )));
-                c.leftPodY.set(7.4);
-                c.rightPodY.set(-8.00);
-                c.strafePodX.set(-7.10);
-                c.forwardTicksToInches.set(0.00213);
-                c.strafeTicksToInches.set(0.00186);
-                c.turnTicksToRadians.set(0.00209);
+                c.leftPodY.set(8.535104164077087);
+                c.rightPodY.set(-7.984452282523744);
+                c.strafePodX.set(-7.562111789044173);
+                c.forwardTicksToInches.set(0.0019747989791934163);
+                c.strafeTicksToInches.set(0.001987631533308762);
+                c.turnTicksToRadians.set(0.0020677205136938916);
                 c.leftEncoderDirection.set(Encoder.FORWARD);
                 c.rightEncoderDirection.set(Encoder.FORWARD);
                 c.strafeEncoderDirection.set(Encoder.REVERSE);
@@ -75,17 +72,17 @@ public class Constants {
                 c.strafeTranslational.set(primaryTranslationalLateral);
                 c.forwardTranslational.set(primaryTranslationalForward);
 
-                c.coast.set(Controller.proportionalFeedforward(0.017112075759908908));
-                c.brake.set(Controller.proportionalFeedforward(0.014545264395922571));
+                c.coast.set(Controller.proportionalFeedforward(0.01534052444784567));
+                c.brake.set(Controller.proportionalFeedforward(0.01303944578066882));
 
                 c.headingFeedback.set(Controller.piecewise(Controller.proportional(6)).put(0.18, Controller.proportional(10)));
-                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.044126963097942014, 0.004642292765300954));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.032055287994610736, 0.007364979850167575));
 
-                c.linearBrakeCoefficients.set(Matrix.diag(0.05751369774672129, 0.055864931790384986));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(0.001267098010146178, 0.0013569125662637016));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.05629721836526432, 0.07067699971325513));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0013353435309447612, 5.566911692194552E-4));
 
-                c.maxAchievableForwardVelocity.set(40.0);
-                c.maxAchievableStrafeVelocity.set(25.0);
+                c.maxAchievableForwardVelocity.set(80.0);
+                c.maxAchievableStrafeVelocity.set(35.0);
                 c.naturalForwardDeceleration.set(36.31265498573714);
                 c.naturalStrafeDeceleration.set(80.83433271749112);
             }
