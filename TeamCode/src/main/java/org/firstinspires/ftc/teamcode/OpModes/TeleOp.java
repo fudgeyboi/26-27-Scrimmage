@@ -49,7 +49,7 @@ public class TeleOp extends LinearOpMode {
 
 //Controller pollenController = Controller.sum(Controller.pid(a, 0, b), Controller.proportionalFeedforward(0.005));
 
-//Controller nectarController = Controller.sum((Controller.pid(c, 0, d), Controller.proportionalFeedforward(0.05));
+//Controller nectarController = Controller.sum((Controller.pid(c, 0, d), Controller.proportionalFeedforward(0.005));
 
 // TODO: Tune feed forward, then P, then D
 
