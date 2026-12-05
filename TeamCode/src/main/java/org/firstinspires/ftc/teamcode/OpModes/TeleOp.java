@@ -47,6 +47,12 @@ public class TeleOp extends LinearOpMode {
         Controller pollenController = Controller.sum(Controller.proportionalFeedforward(0.005), Controller.proportional(0.001).times(25));
         Controller nectarController = Controller.sum(Controller.proportionalFeedforward(0.005), Controller.proportional(0.0025).times(25));
 
+//Controller pollenController = Controller.sum(Controller.pid(a, 0, b), Controller.proportionalFeedforward(0.005));
+
+//Controller nectarController = Controller.sum((Controller.pid(c, 0, d), Controller.proportionalFeedforward(0.05));
+
+// TODO: Tune feed forward, then P, then D
+
         // Get actuators
         CRServo pollenInjector1 = hardwareMap.get(CRServo.class, "P1");
         CRServo pollenInjector2 = hardwareMap.get(CRServo.class, "P2");
