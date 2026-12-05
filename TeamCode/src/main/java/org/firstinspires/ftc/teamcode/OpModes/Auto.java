@@ -157,7 +157,9 @@ public class Auto extends LinearOpMode {
 
     private Path buildAuto(int index, Pose initial) {
         return Paths.path(
-                Paths.line(initial, new Pose(-14, -52, -90))
+                Paths.line(initial, new Pose(-14, -52, -90)),
+Paths.line(-48, -52, -90),
+Paths.line(-48, 16, -90)
         ).linear(initial.heading(), Math.toRadians(-90));
     }
 }
