@@ -17,6 +17,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -39,13 +40,17 @@ public class OnePerson extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
+        for (LynxModule module : hardwareMap.getAll(LynxModule.class)) {
+            module.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
+        }
+
         // Create the drivetrain
         Follower drivetrain = Constants.create(hardwareMap);
         Scheduler.reset();
 
         // Create PIDs
-        Controller pollenController = Controller.sum(Controller.proportionalFeedforward(0.005), Controller.proportional(0.001).times(25));
-        Controller nectarController = Controller.sum(Controller.proportionalFeedforward(0.005), Controller.proportional(0.0025).times(25));
+        Controller pollenController = Controller.sum(Controller.pid(0.03, 0, 0.0005), Controller.proportionalFeedforward(0.004));
+        Controller nectarController = Controller.sum(Controller.pid(0.03, 0, 0.0005), Controller.proportionalFeedforward(0.004));
 
         // Get actuators
         CRServo pollenInjector1 = hardwareMap.get(CRServo.class, "P1");
@@ -80,7 +85,7 @@ public class OnePerson extends LinearOpMode {
         Command spinLaunchers = Command.build()
                 .setExecute(() -> {
                     nectarShooter.setPower(nectarController.calculate(285, 285 - nectarShooter.getVelocity(AngleUnit.DEGREES)));
-                    pollenShooter.setPower(pollenController.calculate(265, 265 - pollenShooter.getVelocity(AngleUnit.DEGREES)));
+                    pollenShooter.setPower(pollenController.calculate(270, 270 - pollenShooter.getVelocity(AngleUnit.DEGREES)));
                 })
                 .setEnd(endCondition -> {
                     nectarShooter.setPower(0);
@@ -148,9 +153,9 @@ public class OnePerson extends LinearOpMode {
 
             // Calculate drive powers
             DrivePowers powers = ManualDrive.fieldCentric(
-                    gamepad1.left_stick_y,
-                    gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x,
+                    Math.pow(gamepad1.left_stick_y, 3),
+                    Math.pow(gamepad1.left_stick_x, 3),
+                    -Math.pow(gamepad1.right_stick_x, 3),
                     drivetrain.pose().heading()
             );
 
@@ -163,9 +168,7 @@ public class OnePerson extends LinearOpMode {
 
             // Telemetry block
             telemetry.addData("Pollen shooter velocity", pollenShooter.getVelocity(AngleUnit.DEGREES));
-            telemetry.addData("Pollen shooter power", pollenShooter.getPower());
             telemetry.addData("Nectar shooter velocity", nectarShooter.getVelocity(AngleUnit.DEGREES));
-            telemetry.addData("Nectar shooter power", nectarShooter.getPower());
             telemetry.update();
 
             // E-Stop
