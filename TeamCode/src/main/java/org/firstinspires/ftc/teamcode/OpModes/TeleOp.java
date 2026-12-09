@@ -17,6 +17,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -60,6 +61,7 @@ public class TeleOp extends LinearOpMode {
         CRServo pollenInjector1 = hardwareMap.get(CRServo.class, "P1");
         CRServo pollenInjector2 = hardwareMap.get(CRServo.class, "P2");
         CRServo nectarInjector = hardwareMap.get(CRServo.class, "N1");
+        Servo linearServo = hardwareMap.get(Servo.class, "LS");
 
         DcMotorEx pollenShooter = hardwareMap.get(DcMotorEx.class, "PM");
         DcMotorEx nectarShooter = hardwareMap.get(DcMotorEx.class, "NM");
@@ -144,6 +146,12 @@ public class TeleOp extends LinearOpMode {
             nectarController.reset();
         });
 
+        button(() -> gamepad1.right_bumper)
+                .whenBecomesTrue(() -> drivetrain.setPose(new Pose(0, 0, -90)));
+
+        button(() -> gamepad1.y)
+                .whenBecomesTrue(() -> linearServo.setPosition(1))
+                .whenBecomesFalse(() -> linearServo.setPosition(0));
         // Init limbo
         waitForStart();
 
