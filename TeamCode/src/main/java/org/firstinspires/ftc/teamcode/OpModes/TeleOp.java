@@ -147,7 +147,10 @@ public class TeleOp extends LinearOpMode {
         });
 
         button(() -> gamepad1.right_bumper)
-                .whenBecomesTrue(() -> drivetrain.setPose(new Pose(0, 0, -90)));
+                .whenBecomesTrue(() -> {
+                    drivetrain.setPose(new Pose(0, 0, -90));
+                    drivetrain.manual(0, 0, 0);
+                });
 
         button(() -> gamepad1.y)
                 .whenBecomesTrue(() -> linearServo.setPosition(1))
