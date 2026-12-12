@@ -124,11 +124,11 @@ public class OnePerson extends LinearOpMode {
             pollenInjector2.setPower(0);
         });
 
-        button(() -> gamepad1.right_bumper).whenBecomesTrue(() -> {
+        /*button(() -> gamepad1.right_bumper).whenBecomesTrue(() -> {
             nectarInjector.setPower(0.25);
         }).whenBecomesFalse(() -> {
             nectarInjector.setPower(0);
-        });
+        });*/
 
         button(() -> gamepad1.dpad_up).whenTrue(() -> {
             nectarShooter.setPower(nectarController.calculate(285, 285 - nectarShooter.getVelocity(AngleUnit.DEGREES)));

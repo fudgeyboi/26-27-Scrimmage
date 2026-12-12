@@ -52,11 +52,27 @@ public class TeleOp extends LinearOpMode {
         //Controller pollenController = Controller.sum(Controller.proportionalFeedforward(0.005), Controller.proportional(0.001).times(25));
         //Controller nectarController = Controller.sum(Controller.proportionalFeedforward(0.005), Controller.proportional(0.0025).times(25));
 
-        Controller pollenController = Controller.sum(Controller.pid(0.03, 0, 0.0005), Controller.proportionalFeedforward(0.004));
-        Controller nectarController = Controller.sum(Controller.pid(0.03, 0, 0.0005), Controller.proportionalFeedforward(0.004));
+        //Controller pollenController = Controller.sum(Controller.pid(0.03, 0, 0.0005), Controller.proportionalFeedforward(0.004));
+        //Controller nectarController = Controller.sum(Controller.pid(0.03, 0, 0.0005), Controller.proportionalFeedforward(0.004));
 
-        // TODO: Tune feed forward, then P, then D
+        Controller pollenController = Controller.sum(
+                Controller.pid(0.03, 0, 0.0005),
+                Controller.staticFeedforward(0.0006),
+                Controller.proportionalFeedforward(0.00325));
 
+        Controller nectarController = Controller.sum(
+                Controller.pid(0.03, 0, 0.0005), // TODO: Tune this last, according to procedure below
+                Controller.staticFeedforward(0.0005), // TODO: Tune this first, until the motor barely moves
+                Controller.proportionalFeedforward(0.00325)); // TODO: Tune this second, to where the motor is within 5% of target
+
+        /*
+        TODO: Controller Tuning
+        Increase kS until the motor barely moves
+        Then increase kV until the motor is within 5% of target
+        Last, tune PID according to below procedure:
+        Increase kP until speed oscillates, then add in kD to stabilize it
+        */
+        
         // Get actuators
         CRServo pollenInjector1 = hardwareMap.get(CRServo.class, "P1");
         CRServo pollenInjector2 = hardwareMap.get(CRServo.class, "P2");
@@ -130,6 +146,7 @@ public class TeleOp extends LinearOpMode {
             pollenInjector2.setPower(0);
         });
 
+
         button(() -> gamepad2.right_bumper).whenBecomesTrue(() -> {
             nectarInjector.setPower(0.25);
         }).whenBecomesFalse(() -> {
@@ -148,7 +165,7 @@ public class TeleOp extends LinearOpMode {
 
         button(() -> gamepad1.right_bumper)
                 .whenBecomesTrue(() -> {
-                    drivetrain.setPose(new Pose(0, 0, -90));
+                    drivetrain.setPose(new Pose(0, 0, 0));
                     drivetrain.manual(0, 0, 0);
                 });
 
